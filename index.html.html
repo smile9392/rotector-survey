@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대상(주) 식품지원팀 - 신규 보호대 교체 의견 수렴</title>
+    <style>
+        :root {
+            --bg-page: #EEF1F6;
+            --bg-card: #F4F6FA;
+            --bg-white: #FFFFFF;
+            --shadow-neu: 8px 8px 18px rgba(163, 177, 198, 0.35), -8px -8px 18px rgba(255, 255, 255, 0.85);
+            --shadow-neu-sm: 4px 4px 10px rgba(163, 177, 198, 0.3), -4px -4px 10px rgba(255, 255, 255, 0.85);
+            --shadow-neu-inset: inset 3px 3px 7px rgba(163, 177, 198, 0.35), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+            --blue: #3B82F6;
+            --blue-dark: #2563EB;
+            --blue-soft: #EFF6FF;
+            --mint: #10B981;
+            --mint-soft: #ECFDF5;
+            --amber: #F59E0B;
+            --amber-soft: #FFFBEB;
+            --coral: #EF4444;
+            --coral-soft: #FEF2F2;
+            --ink-main: #1E293B;
+            --ink-sub: #64748B;
+            --line-soft: #E2E8F0;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --ok: #047857;
+            --ok-bg: #ECFDF5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+            background-color: var(--bg-page);
+            color: var(--ink-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 20px 14px 44px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 상단 헤더 */
+        .page-header {
+            background: var(--bg-card);
+            border-radius: 22px;
+            box-shadow: var(--shadow-neu);
+            padding: 20px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .page-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 22px 26px;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .team-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-white);
+            color: var(--blue-dark);
+            box-shadow: var(--shadow-neu-sm);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .team-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--blue);
+        }
+
+        .main-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--ink-main);
+            letter-spacing: -0.025em;
+            line-height: 1.25;
+        }
+
+        @media (min-width: 640px) {
+            .main-title {
+                font-size: 25px;
+            }
+        }
+
+        /* 알약형(pill) 세그먼트 탭 컨트롤 */
+        .tab-segment {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-page);
+            box-shadow: var(--shadow-neu-inset);
+            padding: 5px;
+            border-radius: 999px;
+            gap: 4px;
+            align-self: flex-start;
+        }
+
+        @media (min-width: 640px) {
+            .tab-segment {
+                align-self: center;
+            }
+        }
+
+        .tab-btn {
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: var(--ink-sub);
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 9px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--ink-main);
+        }
+
+        .tab-btn.active {
+            background: var(--blue);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+        }
+
+        .tab-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(100, 116, 139, 0.16);
+            color: var(--ink-sub);
+        }
+
+        .tab-btn.active .tab-count {
+            background: rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+        }
+
+        /* 탭 패널 */
+        .view-panel {
+            display: none;
+        }
+
+        .view-panel.active {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* 소프트 뉴모피즘 카드 */
+        .soft-card {
+            background: var(--bg-card);
+            border-radius: 22px;
+            box-shadow: var(--shadow-neu);
+            padding: 20px 18px;
+        }
+
+        @media (min-width: 640px) {
+            .soft-card {
+                padding: 24px 26px;
+            }
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 30px;
+            height: 30px;
+            padding: 0 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 900;
+            color: #FFFFFF;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .num-blue { background: linear-gradient(135deg, #60A5FA, #3B82F6); }
+        .num-mint { background: linear-gradient(135deg, #34D399, #10B981); }
+        .num-amber { background: linear-gradient(135deg, #FBBF24, #F59E0B); }
+        .num-coral { background: linear-gradient(135deg, #F87171, #EF4444); }
+        .num-slate { background: linear-gradient(135deg, #64748B, #475569); }
+
+        .section-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--ink-main);
+            letter-spacing: -0.02em;
+        }
+
+        .req {
+            color: var(--coral);
+            font-weight: 900;
+            margin-left: 2px;
+        }
+
+        .section-hint {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-sub);
+        }
+
+        /* 01 응답자 정보 */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 540px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink-main);
+            margin-bottom: 7px;
+        }
+
+        .soft-input,
+        .soft-textarea {
+            width: 100%;
+            border: 1.5px solid transparent;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--ink-main);
+            background: var(--bg-page);
+            box-shadow: var(--shadow-neu-inset);
+            transition: all 0.18s ease;
+        }
+
+        .soft-input::placeholder,
+        .soft-textarea::placeholder {
+            color: #94A3B8;
+        }
+
+        .soft-input:focus,
+        .soft-textarea:focus {
+            outline: none;
+            background: var(--bg-white);
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .soft-textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        /* 02 신규 도입 예정 모델 3열 가로 배치 (세로 4:5) */
+        .new-models-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .new-models-grid {
+                gap: 14px;
+            }
+        }
+
+        .new-model-card {
+            background: var(--bg-white);
+            border-radius: 18px;
+            box-shadow: var(--shadow-neu-sm);
+            padding: 7px 7px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .new-model-card {
+                padding: 8px 8px 12px;
+            }
+        }
+
+        /* 02, 03 공통 세로형 프레임 (4:5) */
+        .portrait-frame {
+            aspect-ratio: 4 / 5;
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-page);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            display: block;
+        }
+
+        .new-model-name {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink-main);
+            word-break: keep-all;
+            padding: 0 2px;
+        }
+
+        @media (min-width: 640px) {
+            .new-model-name {
+                font-size: 14px;
+            }
+        }
+
+        /* 공통 이미지 폴백 */
+        .img-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            background: linear-gradient(145deg, #F1F5F9, #E2E8F0);
+            color: var(--ink-sub);
+            text-align: center;
+        }
+
+        .img-fallback-text {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--ink-sub);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3px 8px;
+            border-radius: 999px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* 시착 후 도입 희망 모델 선택 */
+        .sub-panel {
+            margin-top: 16px;
+            background: var(--bg-page);
+            box-shadow: var(--shadow-neu-inset);
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .sub-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .sub-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--ink-main);
+        }
+
+        .chip-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+        }
+
+        @media (min-width: 600px) {
+            .chip-grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .hidden-check {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 0;
+            height: 0;
+        }
+
+        .check-circle {
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            border: 2px solid #CBD5E1;
+            background: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            flex-shrink: 0;
+            transition: all 0.16s ease;
+        }
+
+        .chip-card {
+            position: relative;
+            background: var(--bg-white);
+            border: 1.5px solid transparent;
+            border-radius: 14px;
+            box-shadow: var(--shadow-neu-sm);
+            padding: 11px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink-main);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.16s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .chip-card:hover {
+            transform: translateY(-1px);
+        }
+
+        .chip-card.checked {
+            background: var(--blue-soft);
+            border-color: var(--blue);
+            color: var(--blue-dark);
+        }
+
+        .chip-card.checked .check-circle {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #FFFFFF;
+        }
+
+        /* 03 교체 희망 보호대 (부위별 그룹 + 4:5 세로형 A/B 2열) */
+        .replace-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .part-group {
+            background: var(--bg-page);
+            box-shadow: var(--shadow-neu-inset);
+            border-radius: 18px;
+            padding: 14px;
+        }
+
+        .part-group-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--ink-main);
+            margin-bottom: 12px;
+        }
+
+        .part-pill {
+            width: 7px;
+            height: 16px;
+            border-radius: 999px;
+            background: var(--coral);
+            display: inline-block;
+        }
+
+        .pair-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .replace-card {
+            position: relative;
+            background: var(--bg-white);
+            border: 2px solid transparent;
+            border-radius: 18px;
+            box-shadow: var(--shadow-neu-sm);
+            padding: 8px 8px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.16s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .replace-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .replace-card.selected {
+            background: var(--blue-soft);
+            border-color: var(--blue);
+        }
+
+        .replace-card.selected .check-circle {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #FFFFFF;
+        }
+
+        .replace-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .replace-label {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink-main);
+        }
+
+        .replace-card.selected .replace-label {
+            color: var(--blue-dark);
+        }
+
+        .no-change-card {
+            width: 100%;
+            background: var(--bg-white);
+            border: 2px solid transparent;
+            border-radius: 18px;
+            box-shadow: var(--shadow-neu-sm);
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.16s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .no-change-card:hover {
+            transform: translateY(-1px);
+        }
+
+        .no-change-card.selected {
+            background: var(--blue-soft);
+            border-color: var(--blue);
+        }
+
+        .no-change-card.selected .check-circle {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #FFFFFF;
+        }
+
+        .no-change-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink-main);
+        }
+
+        .no-change-card.selected .no-change-text {
+            color: var(--blue-dark);
+        }
+
+        /* 04 착용 중 불편한 점 */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+        }
+
+        @media (min-width: 600px) {
+            .pain-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .other-input-wrap {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .other-input-wrap.show {
+            display: block;
+        }
+
+        /* 알림 배너 */
+        .notice {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 18px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            flex-wrap: wrap;
+        }
+
+        .notice.show {
+            display: flex;
+        }
+
+        .notice-error {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #FECACA;
+            margin-top: 12px;
+        }
+
+        .notice-success {
+            background: var(--ok-bg);
+            color: var(--ok);
+            border: 1px solid #A7F3D0;
+            box-shadow: var(--shadow-neu-sm);
+        }
+
+        /* 버튼 */
+        .btn-submit {
+            width: 100%;
+            margin-top: 14px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: #FFFFFF;
+            font-size: 15.5px;
+            font-weight: 800;
+            padding: 15px 22px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42);
+        }
+
+        .btn-pill {
+            border: none;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            background: var(--bg-white);
+            color: var(--ink-main);
+            box-shadow: var(--shadow-neu-sm);
+            transition: transform 0.14s ease;
+        }
+
+        .btn-pill:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-pill.primary {
+            background: var(--blue);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-pill.danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        /* 현황 보기 대시보드 */
+        .dash-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dash-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 14px;
+            }
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: 22px;
+            box-shadow: var(--shadow-neu);
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-sub);
+        }
+
+        .kpi-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ico-blue { background: var(--blue-soft); color: var(--blue); }
+        .ico-mint { background: var(--mint-soft); color: var(--mint); }
+        .ico-amber { background: var(--amber-soft); color: var(--amber); }
+        .ico-coral { background: var(--coral-soft); color: var(--coral); }
+
+        .kpi-val {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--ink-main);
+            line-height: 1.1;
+        }
+
+        .kpi-unit {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink-sub);
+            margin-left: 3px;
+        }
+
+        /* 도넛 링 게이지 */
+        .donut-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .donut-card {
+            background: var(--bg-card);
+            border-radius: 22px;
+            box-shadow: var(--shadow-neu);
+            padding: 18px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .donut-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink-main);
+        }
+
+        .donut-sub {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--ink-sub);
+        }
+
+        /* 둥근 막대 차트 */
+        .charts-2col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 680px) {
+            .charts-2col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .bar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .bar-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .bar-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink-main);
+        }
+
+        .bar-meta span:last-child {
+            color: var(--ink-sub);
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-page);
+            box-shadow: var(--shadow-neu-inset);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .fill-blue { background: linear-gradient(90deg, #60A5FA, #3B82F6); }
+        .fill-mint { background: linear-gradient(90deg, #34D399, #10B981); }
+        .fill-amber { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
+        .fill-coral { background: linear-gradient(90deg, #F87171, #EF4444); }
+
+        /* 테이블 */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            background: var(--bg-white);
+            box-shadow: var(--shadow-neu-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+            text-align: left;
+        }
+
+        thead th {
+            background: #F1F5F9;
+            color: var(--ink-sub);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 12px 12px;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 12px 12px;
+            border-top: 1px solid var(--line-soft);
+            font-size: 12.5px;
+            color: var(--ink-main);
+            vertical-align: top;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin: 1px 3px 1px 0;
+            white-space: nowrap;
+        }
+
+        .tag-blue { background: var(--blue-soft); color: var(--blue-dark); }
+        .tag-mint { background: var(--mint-soft); color: var(--ok); }
+        .tag-gray { background: #F1F5F9; color: var(--ink-sub); }
+
+        /* 푸터 */
+        footer {
+            text-align: center;
+            padding: 24px 0 6px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink-sub);
+        }
+
+        /* 토스트 */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(60px);
+            background: var(--ink-main);
+            color: #FFFFFF;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.22s ease;
+            z-index: 100;
+            white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(30, 41, 59, 0.25);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 인라인 확인 모달 */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 41, 59, 0.42);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 200;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 360px;
+            background: var(--bg-card);
+            border-radius: 22px;
+            box-shadow: var(--shadow-neu);
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--ink-main);
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 13.5px;
+            color: var(--ink-sub);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- 상단 헤더 -->
+        <header class="page-header">
+            <div class="header-left">
+                <span class="team-badge">
+                    <span class="team-dot"></span>
+                    <span>식품지원팀</span>
+                </span>
+                <h1 class="main-title">신규 보호대 교체 의견 수렴</h1>
+            </div>
+            <nav class="tab-segment" aria-label="화면 전환">
+                <button type="button" class="tab-btn active" id="tabBtnSurvey" onclick="switchTab('survey')">
+                    <span>의견 제출</span>
+                </button>
+                <button type="button" class="tab-btn" id="tabBtnDashboard" onclick="switchTab('dashboard')">
+                    <span>현황 보기</span>
+                    <span class="tab-count" id="navCountBadge">0</span>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+
+            <!-- ============================== -->
+            <!-- 탭 1: 의견 제출 -->
+            <!-- ============================== -->
+            <section id="viewSurvey" class="view-panel active">
+
+                <div id="successBanner" class="notice notice-success" role="status">
+                    <span>의견이 정상적으로 제출되었습니다. 감사합니다.</span>
+                    <button type="button" class="btn-pill primary" onclick="switchTab('dashboard')">현황 보기</button>
+                </div>
+
+                <form id="surveyForm" novalidate style="display:flex;flex-direction:column;gap:20px;">
+
+                    <!-- 01 응답자 정보 -->
+                    <div class="soft-card">
+                        <div class="section-head">
+                            <div class="section-title-wrap">
+                                <span class="section-num num-mint">01</span>
+                                <h2 class="section-title">응답자 정보</h2>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div>
+                                <label class="field-label" for="inputDept">소속 <span class="req">*</span></label>
+                                <input type="text" id="inputDept" class="soft-input" required placeholder="예: 부산지점, 남부SU지원팀3판촉센터">
+                            </div>
+                            <div>
+                                <label class="field-label" for="inputName">이름 <span class="req">*</span></label>
+                                <input type="text" id="inputName" class="soft-input" required placeholder="성명을 입력해 주세요">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 02 신규 도입 예정 모델 안내 및 시착 의견 -->
+                    <div class="soft-card">
+                        <div class="section-head">
+                            <div class="section-title-wrap">
+                                <span class="section-num num-blue">02</span>
+                                <h2 class="section-title">신규 도입 예정 모델 안내 및 시착 의견</h2>
+                            </div>
+                        </div>
+
+                        <div class="new-models-grid" id="newModelsGrid"></div>
+
+                        <div class="sub-panel">
+                            <div class="sub-head">
+                                <span class="sub-title">착용 후 도입 희망 모델 선택</span>
+                                <span class="section-hint">다중 선택 가능</span>
+                            </div>
+                            <div class="chip-grid-4" id="tryonGrid"></div>
+
+                            <div style="margin-top:14px;">
+                                <label class="field-label" for="inputTryonComment">시착 소감 및 도입 희망 의견 <span class="section-hint">(선택)</span></label>
+                                <textarea id="inputTryonComment" class="soft-textarea" style="min-height:76px;" placeholder="예: 무릎 보호대 착용감이 좋아 도입되면 좋겠습니다."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 03 교체 희망 보호대 선택 (4:5 세로형) -->
+                    <div class="soft-card">
+                        <div class="section-head">
+                            <div class="section-title-wrap">
+                                <span class="section-num num-coral">03</span>
+                                <h2 class="section-title">교체 희망 보호대 선택 <span class="req">*</span></h2>
+                            </div>
+                            <span class="section-hint">다중 선택 가능</span>
+                        </div>
+                        <div class="replace-groups" id="replaceGroupsContainer"></div>
+                    </div>
+
+                    <!-- 04 착용 중 불편한 점 -->
+                    <div class="soft-card">
+                        <div class="section-head">
+                            <div class="section-title-wrap">
+                                <span class="section-num num-amber">04</span>
+                                <h2 class="section-title">착용 중 불편한 점</h2>
+                            </div>
+                            <span class="section-hint">다중 선택 가능</span>
+                        </div>
+                        <div class="pain-grid" id="painGrid"></div>
+                        <div class="other-input-wrap" id="painOtherWrap">
+                            <input type="text" id="painOtherInput" class="soft-input" placeholder="기타 불편한 점을 직접 입력해 주세요">
+                        </div>
+                    </div>
+
+                    <!-- 05 추가 의견 및 제출 -->
+                    <div class="soft-card">
+                        <div class="section-head">
+                            <div class="section-title-wrap">
+                                <span class="section-num num-slate">05</span>
+                                <h2 class="section-title">추가 의견 및 제출</h2>
+                            </div>
+                            <span class="section-hint">선택 사항</span>
+                        </div>
+                        <textarea id="inputComment" class="soft-textarea" placeholder="기타 전달하실 의견이 있으면 자유롭게 입력해 주세요."></textarea>
+
+                        <div id="errorBanner" class="notice notice-error" role="alert">
+                            <span id="errorText">필수 항목을 확인해 주세요.</span>
+                        </div>
+
+                        <button type="submit" class="btn-submit">의견 제출하기</button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- ============================== -->
+            <!-- 탭 2: 현황 보기 -->
+            <!-- ============================== -->
+            <section id="viewDashboard" class="view-panel">
+
+                <div class="dash-header">
+                    <div class="section-title-wrap">
+                        <span class="section-num num-blue">현황</span>
+                        <h2 class="section-title">실시간 집계 대시보드</h2>
+                    </div>
+                    <div class="dash-actions">
+                        <button type="button" class="btn-pill primary" onclick="exportCSV()">엑셀 다운로드 (CSV)</button>
+                        <button type="button" class="btn-pill danger" onclick="openResetModal()">데이터 초기화</button>
+                    </div>
+                </div>
+
+                <!-- KPI 카드 4개 -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">총 응답 수</span>
+                            <span class="kpi-icon ico-blue">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val"><span id="kpiTotal">0</span><span class="kpi-unit">건</span></div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">참여 지점/팀 수</span>
+                            <span class="kpi-icon ico-mint">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val"><span id="kpiDeptCount">0</span><span class="kpi-unit">곳</span></div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">교체 희망 응답</span>
+                            <span class="kpi-icon ico-coral">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val"><span id="kpiWantChange">0</span><span class="kpi-unit">건</span></div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">시착 도입 희망 응답</span>
+                            <span class="kpi-icon ico-amber">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                            </span>
+                        </div>
+                        <div class="kpi-val"><span id="kpiWantTryon">0</span><span class="kpi-unit">건</span></div>
+                    </div>
+                </div>
+
+                <!-- 순수 SVG 도넛 링 게이지 2종 -->
+                <div class="donut-grid">
+                    <div class="donut-card">
+                        <div class="donut-title">교체 희망 비율</div>
+                        <div id="donutChange"></div>
+                        <div class="donut-sub" id="donutChangeSub">0 / 0건</div>
+                    </div>
+                    <div class="donut-card">
+                        <div class="donut-title">시착 도입 희망 비율</div>
+                        <div id="donutTryon"></div>
+                        <div class="donut-sub" id="donutTryonSub">0 / 0건</div>
+                    </div>
+                </div>
+
+                <!-- 컬러 둥근 가로 막대 차트 2종 -->
+                <div class="charts-2col">
+                    <div class="soft-card">
+                        <div class="section-head" style="margin-bottom:14px;">
+                            <h3 class="section-title" style="font-size:15px;">신규 모델 도입 희망 현황</h3>
+                        </div>
+                        <div class="bar-list" id="tryonBarList"></div>
+                    </div>
+
+                    <div class="soft-card">
+                        <div class="section-head" style="margin-bottom:14px;">
+                            <h3 class="section-title" style="font-size:15px;">부위별 교체 희망 현황</h3>
+                        </div>
+                        <div class="bar-list" id="partBarList"></div>
+                    </div>
+                </div>
+
+                <!-- 컬러 둥근 가로 막대 차트: 불편한 점 -->
+                <div class="soft-card">
+                    <div class="section-head" style="margin-bottom:14px;">
+                        <h3 class="section-title" style="font-size:15px;">불편한 점 집계</h3>
+                    </div>
+                    <div class="bar-list" id="painBarList"></div>
+                </div>
+
+                <!-- 최근 응답 내역 테이블 -->
+                <div class="soft-card">
+                    <div class="section-head" style="margin-bottom:14px;">
+                        <h3 class="section-title" style="font-size:15px;">최근 응답 내역</h3>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>소속</th>
+                                    <th>이름</th>
+                                    <th>시착 도입 희망</th>
+                                    <th>교체 희망 보호대</th>
+                                    <th>불편한 점</th>
+                                </tr>
+                            </thead>
+                            <tbody id="responsesTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>대상(주) 식품지원팀</footer>
+    </div>
+
+    <!-- 인라인 확인 모달 (confirm 대체) -->
+    <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+        <div class="modal-box">
+            <div class="modal-title" id="resetModalTitle">데이터 초기화</div>
+            <div class="modal-desc">저장된 모든 응답 내역을 삭제하고 0건 상태로 초기화하시겠습니까?</div>
+            <div class="modal-actions">
+                <button type="button" class="btn-pill" onclick="closeResetModal()">취소</button>
+                <button type="button" class="btn-pill primary" onclick="confirmResetData()">초기화</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script>
+        (function () {
+            var STORAGE_KEY = 'daesang_food_support_neu_zero_v1';
+            var NO_CHANGE_LABEL = '교체를 희망하지 않음';
+            var TRYON_NONE_LABEL = '해당 없음';
+
+            var NEW_MODELS = [
+                { id: 'new_calf', name: '종아리 보호대', src: 'new_calf.jpg' },
+                { id: 'new_knee', name: '무릎 보호대', src: 'new_knee.jpg' },
+                { id: 'new_elbow', name: '팔꿈치 보호대', src: 'new_elbow.jpg' }
+            ];
+
+            var TRYON_OPTIONS = ['종아리 보호대', '무릎 보호대', '팔꿈치 보호대', TRYON_NONE_LABEL];
+
+            var REPLACE_GROUPS = [
+                {
+                    part: '손목 보호대',
+                    items: [
+                        { id: 'old_wrist_1', label: '(A)', fullName: '손목 보호대 (A)', src: 'old_wrist_1.jpg' },
+                        { id: 'old_wrist_2', label: '(B)', fullName: '손목 보호대 (B)', src: 'old_wrist_2.jpg' }
+                    ]
+                },
+                {
+                    part: '팔꿈치 보호대',
+                    items: [
+                        { id: 'old_elbow_1', label: '(A)', fullName: '팔꿈치 보호대 (A)', src: 'old_elbow_1.jpg' },
+                        { id: 'old_elbow_2', label: '(B)', fullName: '팔꿈치 보호대 (B)', src: 'old_elbow_2.jpg' }
+                    ]
+                },
+                {
+                    part: '허리 보호대',
+                    items: [
+                        { id: 'old_waist_1', label: '(A)', fullName: '허리 보호대 (A)', src: 'old_waist_1.jpg' },
+                        { id: 'old_waist_2', label: '(B)', fullName: '허리 보호대 (B)', src: 'old_waist_2.jpg' }
+                    ]
+                },
+                {
+                    part: '무릎 보호대',
+                    items: [
+                        { id: 'old_knee_1', label: '(A)', fullName: '무릎 보호대 (A)', src: 'old_knee_1.jpg' },
+                        { id: 'old_knee_2', label: '(B)', fullName: '무릎 보호대 (B)', src: 'old_knee_2.jpg' }
+                    ]
+                }
+            ];
+
+            var PAIN_ITEMS = [
+                '통기성 부족/땀',
+                '흘러내림/고정력 부족',
+                '압박감/불편함',
+                '내구성 저하',
+                '사이즈 부적합',
+                '세탁/관리 불편',
+                '기타'
+            ];
+
+            var memoryStore = null;
+
+            function loadResponses() {
+                if (memoryStore !== null) return memoryStore;
+                try {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (!raw) {
+                        memoryStore = [];
+                        return memoryStore;
+                    }
+                    var parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        memoryStore = parsed;
+                        return memoryStore;
+                    }
+                } catch (e) {
+                    // localStorage 차단 환경 메모리 폴백
+                }
+                memoryStore = [];
+                return memoryStore;
+            }
+
+            function saveResponses(list) {
+                memoryStore = list;
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                } catch (e) {
+                    // 무시
+                }
+                updateBadge();
+            }
+
+            function updateBadge() {
+                var badge = document.getElementById('navCountBadge');
+                if (badge) badge.textContent = String(loadResponses().length);
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function formatNow() {
+                var d = new Date();
+                var y = d.getFullYear();
+                var m = String(d.getMonth() + 1).padStart(2, '0');
+                var day = String(d.getDate()).padStart(2, '0');
+                var hh = String(d.getHours()).padStart(2, '0');
+                var mm = String(d.getMinutes()).padStart(2, '0');
+                return y + '-' + m + '-' + day + ' ' + hh + ':' + mm;
+            }
+
+            function showToast(msg) {
+                var toast = document.getElementById('toast');
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.add('show');
+                window.clearTimeout(window.__toastTimer);
+                window.__toastTimer = window.setTimeout(function () {
+                    toast.classList.remove('show');
+                }, 2400);
+            }
+
+            function getPlaceholderSvg(size) {
+                var s = size || 28;
+                return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<rect x="3" y="3" width="18" height="18" rx="3"/>' +
+                    '<circle cx="8.5" cy="8.5" r="1.5"/>' +
+                    '<polyline points="21 15 16 10 5 21"/>' +
+                    '</svg>';
+            }
+
+            function getCheckSvg() {
+                return '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+            }
+
+            window.handleImgError = function (imgId, fbId) {
+                var img = document.getElementById(imgId);
+                var fb = document.getElementById(fbId);
+                if (img) img.style.display = 'none';
+                if (fb) fb.style.display = 'flex';
+            };
+
+            function renderNewModels() {
+                var grid = document.getElementById('newModelsGrid');
+                if (!grid) return;
+                grid.innerHTML = NEW_MODELS.map(function (m) {
+                    var imgId = 'img_' + m.id;
+                    var fbId = 'fb_' + m.id;
+                    return '<div class="new-model-card">' +
+                        '<div class="portrait-frame">' +
+                            '<img id="' + imgId + '" src="' + escapeHtml(m.src) + '" alt="' + escapeHtml(m.name) + '" onerror="handleImgError(\'' + imgId + '\', \'' + fbId + '\')">' +
+                            '<div class="img-fallback" id="' + fbId + '" style="display:none;">' +
+                                getPlaceholderSvg(26) +
+                                '<span class="img-fallback-text">' + escapeHtml(m.src) + '</span>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="new-model-name">' + escapeHtml(m.name) + '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            function renderTryonOptions() {
+                var grid = document.getElementById('tryonGrid');
+                if (!grid) return;
+                grid.innerHTML = TRYON_OPTIONS.map(function (label) {
+                    var isNone = label === TRYON_NONE_LABEL;
+                    return '<label class="chip-card tryon-card">' +
+                        '<input type="checkbox" class="hidden-check tryon-check" value="' + escapeHtml(label) + '" data-is-none="' + (isNone ? 'true' : 'false') + '">' +
+                        '<span class="check-circle" aria-hidden="true">' + getCheckSvg() + '</span>' +
+                        '<span>' + escapeHtml(label) + '</span>' +
+                    '</label>';
+                }).join('');
+            }
+
+            function renderReplaceGroups() {
+                var container = document.getElementById('replaceGroupsContainer');
+                if (!container) return;
+
+                var groupsHtml = REPLACE_GROUPS.map(function (grp) {
+                    var pairHtml = grp.items.map(function (item) {
+                        var imgId = 'img_' + item.id;
+                        var fbId = 'fb_' + item.id;
+                        return '<label class="replace-card">' +
+                            '<input type="checkbox" class="hidden-check model-check" value="' + escapeHtml(item.fullName) + '" data-is-none="false">' +
+                            '<div class="portrait-frame">' +
+                                '<img id="' + imgId + '" src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.fullName) + '" onerror="handleImgError(\'' + imgId + '\', \'' + fbId + '\')">' +
+                                '<div class="img-fallback" id="' + fbId + '" style="display:none;">' +
+                                    getPlaceholderSvg(28) +
+                                    '<span class="img-fallback-text">' + escapeHtml(item.src) + '</span>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="replace-footer">' +
+                                '<span class="check-circle" aria-hidden="true">' + getCheckSvg() + '</span>' +
+                                '<span class="replace-label">' + escapeHtml(item.label) + '</span>' +
+                            '</div>' +
+                        '</label>';
+                    }).join('');
+
+                    return '<div class="part-group">' +
+                        '<div class="part-group-title">' +
+                            '<span class="part-pill"></span>' +
+                            '<span>' + escapeHtml(grp.part) + '</span>' +
+                        '</div>' +
+                        '<div class="pair-grid">' + pairHtml + '</div>' +
+                    '</div>';
+                }).join('');
+
+                var noChangeHtml = '<label class="no-change-card">' +
+                    '<input type="checkbox" class="hidden-check model-check" value="' + escapeHtml(NO_CHANGE_LABEL) + '" data-is-none="true">' +
+                    '<span class="check-circle" aria-hidden="true">' + getCheckSvg() + '</span>' +
+                    '<span class="no-change-text">' + escapeHtml(NO_CHANGE_LABEL) + '</span>' +
+                '</label>';
+
+                container.innerHTML = groupsHtml + noChangeHtml;
+            }
+
+            function renderPainGrid() {
+                var grid = document.getElementById('painGrid');
+                if (!grid) return;
+                grid.innerHTML = PAIN_ITEMS.map(function (label) {
+                    var isOther = label === '기타';
+                    return '<label class="chip-card pain-chip">' +
+                        '<input type="checkbox" class="hidden-check pain-check" value="' + escapeHtml(label) + '"' + (isOther ? ' id="painOtherCheck"' : '') + '>' +
+                        '<span class="check-circle" aria-hidden="true">' + getCheckSvg() + '</span>' +
+                        '<span>' + escapeHtml(label) + '</span>' +
+                    '</label>';
+                }).join('');
+            }
+
+            function buildDonutSvg(pct, colorHex) {
+                var r = 40;
+                var c = 2 * Math.PI * r;
+                var dash = (pct / 100) * c;
+                return '<svg width="108" height="108" viewBox="0 0 100 100" aria-label="' + pct + '%">' +
+                    '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="#E2E8F0" stroke-width="11"/>' +
+                    '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="' + colorHex + '" stroke-width="11" stroke-linecap="round" ' +
+                        'stroke-dasharray="' + dash.toFixed(2) + ' ' + c.toFixed(2) + '" transform="rotate(-90 50 50)"/>' +
+                    '<text x="50" y="55" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">' + pct + '%</text>' +
+                '</svg>';
+            }
+
+            window.switchTab = function (tab) {
+                var viewSurvey = document.getElementById('viewSurvey');
+                var viewDashboard = document.getElementById('viewDashboard');
+                var btnSurvey = document.getElementById('tabBtnSurvey');
+                var btnDashboard = document.getElementById('tabBtnDashboard');
+
+                if (tab === 'dashboard') {
+                    viewSurvey.classList.remove('active');
+                    viewDashboard.classList.add('active');
+                    btnSurvey.classList.remove('active');
+                    btnDashboard.classList.add('active');
+                    renderDashboard();
+                } else {
+                    viewDashboard.classList.remove('active');
+                    viewSurvey.classList.add('active');
+                    btnDashboard.classList.remove('active');
+                    btnSurvey.classList.add('active');
+                }
+                window.scrollTo(0, 0);
+            };
+
+            function renderDashboard() {
+                var list = loadResponses();
+                var total = list.length;
+
+                var tryonKeys = ['종아리 보호대', '무릎 보호대', '팔꿈치 보호대'];
+                var tryonCounts = {};
+                tryonKeys.forEach(function (k) { tryonCounts[k] = 0; });
+
+                var parts = ['손목 보호대', '팔꿈치 보호대', '허리 보호대', '무릎 보호대'];
+                var partCounts = {};
+                parts.forEach(function (p) { partCounts[p] = 0; });
+
+                var painCounts = {};
+                PAIN_ITEMS.forEach(function (p) { painCounts[p] = 0; });
+
+                var deptSet = {};
+                var wantChange = 0;
+                var wantTryon = 0;
+
+                list.forEach(function (row) {
+                    if (row.dept && row.dept.trim()) deptSet[row.dept.trim()] = true;
+
+                    var tMods = row.tryonModels || [];
+                    var hasTryon = tMods.some(function (m) { return m !== TRYON_NONE_LABEL; });
+                    if (hasTryon) {
+                        wantTryon++;
+                        tMods.forEach(function (m) {
+                            if (tryonCounts[m] !== undefined) tryonCounts[m]++;
+                        });
+                    }
+
+                    var mods = row.models || [];
+                    if (mods.length > 0 && mods.indexOf(NO_CHANGE_LABEL) === -1) {
+                        wantChange++;
+                        var seen = {};
+                        mods.forEach(function (mName) {
+                            parts.forEach(function (p) {
+                                if (mName.indexOf(p) === 0 && !seen[p]) {
+                                    seen[p] = true;
+                                    partCounts[p]++;
+                                }
+                            });
+                        });
+                    }
+
+                    (row.pains || []).forEach(function (pt) {
+                        if (pt.indexOf('기타') === 0) {
+                            painCounts['기타']++;
+                        } else if (painCounts[pt] !== undefined) {
+                            painCounts[pt]++;
+                        }
+                    });
+                });
+
+                document.getElementById('kpiTotal').textContent = String(total);
+                document.getElementById('kpiDeptCount').textContent = String(Object.keys(deptSet).length);
+                document.getElementById('kpiWantChange').textContent = String(wantChange);
+                document.getElementById('kpiWantTryon').textContent = String(wantTryon);
+
+                var changePct = total > 0 ? Math.round((wantChange / total) * 100) : 0;
+                var tryonPct = total > 0 ? Math.round((wantTryon / total) * 100) : 0;
+                document.getElementById('donutChange').innerHTML = buildDonutSvg(changePct, '#EF4444');
+                document.getElementById('donutChangeSub').textContent = wantChange + ' / ' + total + '건';
+                document.getElementById('donutTryon').innerHTML = buildDonutSvg(tryonPct, '#10B981');
+                document.getElementById('donutTryonSub').textContent = wantTryon + ' / ' + total + '건';
+
+                var tryonColors = ['fill-blue', 'fill-mint', 'fill-amber'];
+                document.getElementById('tryonBarList').innerHTML = tryonKeys.map(function (k, idx) {
+                    var cnt = tryonCounts[k];
+                    var pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+                    return '<div class="bar-row">' +
+                        '<div class="bar-meta"><span>' + escapeHtml(k) + '</span><span>' + cnt + '건 (' + pct + '%)</span></div>' +
+                        '<div class="bar-track"><div class="bar-fill ' + tryonColors[idx % tryonColors.length] + '" style="width:' + pct + '%;"></div></div>' +
+                    '</div>';
+                }).join('');
+
+                var partColors = ['fill-blue', 'fill-mint', 'fill-amber', 'fill-coral'];
+                document.getElementById('partBarList').innerHTML = parts.map(function (p, idx) {
+                    var cnt = partCounts[p];
+                    var pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+                    return '<div class="bar-row">' +
+                        '<div class="bar-meta"><span>' + escapeHtml(p) + '</span><span>' + cnt + '건 (' + pct + '%)</span></div>' +
+                        '<div class="bar-track"><div class="bar-fill ' + partColors[idx % partColors.length] + '" style="width:' + pct + '%;"></div></div>' +
+                    '</div>';
+                }).join('');
+
+                var painColors = ['fill-coral', 'fill-amber', 'fill-blue', 'fill-mint', 'fill-coral', 'fill-blue', 'fill-amber'];
+                document.getElementById('painBarList').innerHTML = PAIN_ITEMS.map(function (p, idx) {
+                    var cnt = painCounts[p] || 0;
+                    var pct = total > 0 ? Math.round((cnt / total) * 100) : 0;
+                    return '<div class="bar-row">' +
+                        '<div class="bar-meta"><span>' + escapeHtml(p) + '</span><span>' + cnt + '건 (' + pct + '%)</span></div>' +
+                        '<div class="bar-track"><div class="bar-fill ' + painColors[idx % painColors.length] + '" style="width:' + pct + '%;"></div></div>' +
+                    '</div>';
+                }).join('');
+
+                var tbody = document.getElementById('responsesTbody');
+                if (total === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:28px;color:#64748B;">아직 제출된 의견이 없습니다.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = list.map(function (row) {
+                    var tryonTags = (row.tryonModels && row.tryonModels.length)
+                        ? row.tryonModels.map(function (m) {
+                            var cls = m === TRYON_NONE_LABEL ? 'tag tag-gray' : 'tag tag-mint';
+                            return '<span class="' + cls + '">' + escapeHtml(m) + '</span>';
+                        }).join('')
+                        : '<span class="tag tag-gray">-</span>';
+
+                    var modTags = (row.models || []).map(function (m) {
+                        var cls = m === NO_CHANGE_LABEL ? 'tag tag-gray' : 'tag tag-blue';
+                        return '<span class="' + cls + '">' + escapeHtml(m) + '</span>';
+                    }).join('');
+
+                    var painsText = (row.pains && row.pains.length) ? escapeHtml(row.pains.join(', ')) : '-';
+
+                    return '<tr>' +
+                        '<td style="font-weight:700;white-space:nowrap;">' + escapeHtml(row.dept) + '</td>' +
+                        '<td style="white-space:nowrap;">' + escapeHtml(row.name) + '</td>' +
+                        '<td>' + tryonTags + '</td>' +
+                        '<td>' + modTags + '</td>' +
+                        '<td>' + painsText + '</td>' +
+                    '</tr>';
+                }).join('');
+            }
+
+            window.exportCSV = function () {
+                var list = loadResponses();
+                if (!list.length) {
+                    showToast('다운로드할 데이터가 없습니다.');
+                    return;
+                }
+                var headers = ['소속', '이름', '시착 도입 희망', '시착 소감', '교체 희망 보호대', '불편한 점', '추가 의견', '일시'];
+                var rows = list.map(function (row) {
+                    var cols = [
+                        row.dept || '',
+                        row.name || '',
+                        (row.tryonModels || []).join(' / '),
+                        (row.tryonComment || '').replace(/\r?\n/g, ' '),
+                        (row.models || []).join(' / '),
+                        (row.pains || []).join(' / '),
+                        (row.comment || '').replace(/\r?\n/g, ' '),
+                        row.createdAt || ''
+                    ];
+                    return cols.map(function (v) {
+                        return '"' + String(v).replace(/"/g, '""') + '"';
+                    }).join(',');
+                });
+                var csv = '\uFEFF' + [headers.join(',')].concat(rows).join('\r\n');
+                try {
+                    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = '식품지원팀_신규보호대_교체의견수렴.csv';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showToast('엑셀 파일이 다운로드되었습니다.');
+                } catch (e) {
+                    showToast('현재 환경에서 다운로드가 제한되었습니다.');
+                }
+            };
+
+            window.openResetModal = function () {
+                document.getElementById('resetModal').classList.add('show');
+            };
+
+            window.closeResetModal = function () {
+                document.getElementById('resetModal').classList.remove('show');
+            };
+
+            window.confirmResetData = function () {
+                saveResponses([]);
+                renderDashboard();
+                window.closeResetModal();
+                showToast('데이터가 초기화되었습니다.');
+            };
+
+            document.addEventListener('DOMContentLoaded', function () {
+                renderNewModels();
+                renderTryonOptions();
+                renderReplaceGroups();
+                renderPainGrid();
+                updateBadge();
+
+                // 02 시착 도입 희망 상호 배타적 선택
+                var tryonChecks = document.querySelectorAll('.tryon-check');
+                tryonChecks.forEach(function (cb) {
+                    cb.addEventListener('change', function () {
+                        var isNone = cb.getAttribute('data-is-none') === 'true';
+                        if (cb.checked) {
+                            tryonChecks.forEach(function (other) {
+                                if (isNone && other !== cb) {
+                                    other.checked = false;
+                                    other.closest('.tryon-card').classList.remove('checked');
+                                } else if (!isNone && other.getAttribute('data-is-none') === 'true') {
+                                    other.checked = false;
+                                    other.closest('.tryon-card').classList.remove('checked');
+                                }
+                            });
+                        }
+                        cb.closest('.tryon-card').classList.toggle('checked', cb.checked);
+                    });
+                });
+
+                // 03 교체 희망 보호대 상호 배타적 선택
+                var modelChecks = document.querySelectorAll('.model-check');
+                modelChecks.forEach(function (cb) {
+                    cb.addEventListener('change', function () {
+                        var isNone = cb.getAttribute('data-is-none') === 'true';
+                        if (cb.checked) {
+                            modelChecks.forEach(function (other) {
+                                if (isNone && other !== cb) {
+                                    other.checked = false;
+                                    other.closest('.replace-card, .no-change-card').classList.remove('selected');
+                                } else if (!isNone && other.getAttribute('data-is-none') === 'true') {
+                                    other.checked = false;
+                                    other.closest('.replace-card, .no-change-card').classList.remove('selected');
+                                }
+                            });
+                        }
+                        cb.closest('.replace-card, .no-change-card').classList.toggle('selected', cb.checked);
+                    });
+                });
+
+                // 04 불편한 점 선택 & 기타 입력란
+                var painChecks = document.querySelectorAll('.pain-check');
+                var otherCheck = document.getElementById('painOtherCheck');
+                var otherWrap = document.getElementById('painOtherWrap');
+                painChecks.forEach(function (cb) {
+                    cb.addEventListener('change', function () {
+                        cb.closest('.pain-chip').classList.toggle('checked', cb.checked);
+                        if (cb === otherCheck) {
+                            otherWrap.classList.toggle('show', cb.checked);
+                        }
+                    });
+                });
+
+                // 제출 처리
+                var form = document.getElementById('surveyForm');
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var errorBanner = document.getElementById('errorBanner');
+                    var errorText = document.getElementById('errorText');
+                    var successBanner = document.getElementById('successBanner');
+
+                    errorBanner.classList.remove('show');
+                    successBanner.classList.remove('show');
+
+                    var dept = document.getElementById('inputDept').value.trim();
+                    var name = document.getElementById('inputName').value.trim();
+
+                    var tryonModels = [];
+                    document.querySelectorAll('.tryon-check:checked').forEach(function (cb) {
+                        tryonModels.push(cb.value);
+                    });
+                    var tryonComment = document.getElementById('inputTryonComment').value.trim();
+
+                    var models = [];
+                    document.querySelectorAll('.model-check:checked').forEach(function (cb) {
+                        models.push(cb.value);
+                    });
+
+                    if (!dept) {
+                        errorText.textContent = '소속을 입력해 주세요. (예: 부산지점, 남부SU지원팀3판촉센터)';
+                        errorBanner.classList.add('show');
+                        document.getElementById('inputDept').focus();
+                        return;
+                    }
+                    if (!name) {
+                        errorText.textContent = '이름을 입력해 주세요.';
+                        errorBanner.classList.add('show');
+                        document.getElementById('inputName').focus();
+                        return;
+                    }
+                    if (models.length === 0) {
+                        errorText.textContent = '교체 희망 보호대 또는 "교체를 희망하지 않음"을 선택해 주세요.';
+                        errorBanner.classList.add('show');
+                        return;
+                    }
+
+                    var pains = [];
+                    var otherText = document.getElementById('painOtherInput').value.trim();
+                    document.querySelectorAll('.pain-check:checked').forEach(function (cb) {
+                        if (cb.value === '기타' && otherText) {
+                            pains.push('기타(' + otherText + ')');
+                        } else {
+                            pains.push(cb.value);
+                        }
+                    });
+
+                    var comment = document.getElementById('inputComment').value.trim();
+
+                    var list = loadResponses();
+                    list.unshift({
+                        id: Date.now(),
+                        dept: dept,
+                        name: name,
+                        tryonModels: tryonModels,
+                        tryonComment: tryonComment,
+                        models: models,
+                        pains: pains,
+                        comment: comment,
+                        createdAt: formatNow()
+                    });
+                    saveResponses(list);
+
+                    form.reset();
+                    document.querySelectorAll('.tryon-card.checked, .pain-chip.checked').forEach(function (el) {
+                        el.classList.remove('checked');
+                    });
+                    document.querySelectorAll('.replace-card.selected, .no-change-card.selected').forEach(function (el) {
+                        el.classList.remove('selected');
+                    });
+                    otherWrap.classList.remove('show');
+
+                    successBanner.classList.add('show');
+                    showToast('의견이 제출되었습니다.');
+                    window.scrollTo(0, 0);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
